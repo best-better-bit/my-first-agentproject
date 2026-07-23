@@ -1,0 +1,28 @@
+# ============================================================
+# 本地离线多模态智能代理系统 - 依赖清单
+# Python 3.10 | 纯CPU | Windows 10/11
+# 安装命令: pip install -r requirements.txt
+# ============================================================
+
+# --- LLM推理 ---
+ollama>=0.4.0,<1.0.0              # Ollama Python SDK（封装/api/chat）
+requests>=2.31.0,<3.0.0           # HTTP请求（备用直连方式）
+
+# --- 语音（Sherpa-ONNX统一底座）---
+sherpa-onnx>=1.10.0,<2.0.0       # KWS + ASR + TTS（Piper模型通过此类加载）
+
+# --- 视觉 ---
+opencv-python>=4.9.0,<5.0.0       # 图像处理 + YOLOv8n-ONNX DNN加载
+mediapipe>=0.10.9,<1.0.0          # 手势/姿态识别
+numpy>=1.24.0,<2.0.0              # 数值计算（OpenCV/MediaPipe依赖）
+
+# --- 存储与检索 ---
+chromadb>=0.4.22,<1.0.0           # 向量数据库（嵌入式模式）
+sentence-transformers>=2.6.0,<3.0.0  # Embedding模型加载（bge-small-zh-v1.5）
+# ↑ 自动引入 torch (CPU) + transformers，无需单独声明
+
+# --- 前端 ---
+gradio>=4.44.0,<5.0.0             # Web UI（锁定4.x，避免5.x breaking changes）
+
+# --- 工具 ---
+pydantic>=2.5.0,<3.0.0            # 工具参数校验（@tool装饰器内部使用）

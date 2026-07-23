@@ -1,0 +1,20 @@
+# 模型资产（体积大，不入版本控制）
+models/
+
+# 运行时数据
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
